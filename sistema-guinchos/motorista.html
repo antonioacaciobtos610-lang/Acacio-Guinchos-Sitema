@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Motorista - Acácio Guinchos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f5f7fb;
+}
+
+header{
+  background:#0b3c78;
+  color:white;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+header img{
+  height:45px;
+}
+
+header h1{
+  font-size:18px;
+  margin:0;
+}
+
+.tabs{
+  display:flex;
+  background:#ffffff;
+  border-bottom:3px solid #0b3c78;
+}
+
+.tabs button{
+  flex:1;
+  padding:12px;
+  border:none;
+  background:#ffffff;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.tabs button.active{
+  background:#0b3c78;
+  color:white;
+}
+
+.content{
+  display:none;
+  padding:15px;
+}
+
+.content.active{
+  display:block;
+}
+
+/* ===== CHECKLIST ===== */
+
+h2{
+  background:#e9eef6;
+  padding:8px;
+  border-left:5px solid #0b3c78;
+}
+
+.section{
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  margin:6px 0;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+textarea{
+  width:100%;
+  padding:6px;
+}
+
+button.finalizar{
+  width:100%;
+  padding:12px;
+  background:#c40000;
+  color:white;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button.finalizar:hover{
+  background:#a30000;
+}
+
+#erro{
+  color:red;
+  font-weight:bold;
+}
+
+/* ===== DETALHES ===== */
+
+.detalhes-box{
+  background:white;
+  padding:15px;
+  border-radius:5px;
+}
+
+.detalhes-box p{
+  margin:10px 0;
+}
+
+.maps-link{
+  display:block;
+  margin-top:15px;
+  background:#0b3c78;
+  color:white;
+  padding:10px;
+  text-align:center;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png">
+  <h1>Motorista - Acácio Guinchos</h1>
+</header>
+
+<div class="tabs">
+  <button class="active" onclick="abrirAba('checklist')">Checklist</button>
+  <button onclick="abrirAba('detalhes')">Detalhes do Serviço</button>
+</div>
+
+<!-- ================= CHECKLIST ================= -->
+<div id="checklist" class="content active">
+
+<h2>Informações do Veículo</h2>
+
+<div class="section">
+<label>Cliente/Empresa:
+<input type="text" id="cliente">
+</label>
+
+<label>Placa:
+<input type="text" id="placa">
+</label>
+
+<label>Marca:
+<input type="text">
+</label>
+
+<label>Modelo:
+<input type="text">
+</label>
+
+<label>Cor:
+<input type="text">
+</label>
+
+<label>Ano:
+<input type="text">
+</label>
+
+<label>Chassi:
+<input type="text">
+</label>
+</div>
+
+<h2>Dados da Remoção</h2>
+
+<div class="section">
+<label>Data:
+<input type="date" id="data">
+</label>
+
+<label>Hora:
+<input type="time" id="hora">
+</label>
+
+<label>KM:
+<input type="text">
+</label>
+
+<label>Nível Combustível:
+<input type="text">
+</label>
+</div>
+
+<h2>1. Dianteira</h2>
+<label><input type="checkbox"> Parachoque</label>
+<label><input type="checkbox"> Farol Esq.</label>
+<label><input type="checkbox"> Farol Dir.</label>
+<label><input type="checkbox"> Grade</label>
+<label><input type="checkbox"> Capô</label>
+
+<h2>2. Lateral Esquerda</h2>
+<label><input type="checkbox"> Porta Dianteira</label>
+<label><input type="checkbox"> Porta Traseira</label>
+<label><input type="checkbox"> Retrovisor</label>
+<label><input type="checkbox"> Roda Dianteira</label>
+<label><input type="checkbox"> Roda Traseira</label>
+
+<h2>3. Lateral Direita</h2>
+<label><input type="checkbox"> Porta Dianteira</label>
+<label><input type="checkbox"> Porta Traseira</label>
+<label><input type="checkbox"> Retrovisor</label>
+<label><input type="checkbox"> Roda Dianteira</label>
+<label><input type="checkbox"> Roda Traseira</label>
+
+<h2>4. Traseira</h2>
+<label><input type="checkbox"> Parachoque</label>
+<label><input type="checkbox"> Lanterna Esq.</label>
+<label><input type="checkbox"> Lanterna Dir.</label>
+<label><input type="checkbox"> Porta-Malas</label>
+
+<h2>Observações</h2>
+<textarea rows="4"></textarea>
+
+<h2>Fotos Obrigatórias</h2>
+<label>Foto Dianteira: <input type="file"></label>
+<label>Foto Traseira: <input type="file"></label>
+<label>Lateral Esquerda: <input type="file"></label>
+<label>Lateral Direita: <input type="file"></label>
+<label>Painel Ligado: <input type="file"></label>
+
+<button class="finalizar" onclick="finalizarServico()">Finalizar Serviço</button>
+<p id="erro"></p>
+
+</div>
+
+<!-- ================= DETALHES ================= -->
+<div id="detalhes" class="content">
+
+<div class="detalhes-box">
+  <p><strong>Cliente:</strong> João da Silva</p>
+  <p><strong>Telefone:</strong> (17) 99999-9999</p>
+  <p><strong>Modelo do Veículo:</strong> Gol 1.6</p>
+  <p><strong>Endereço:</strong> Av. 15, Centro - Barretos/SP</p>
+
+  <a class="maps-link" target="_blank"
+     href="https://www.google.com/maps?q=Av+15+Centro+Barretos">
+     Abrir rota no Google Maps
+  </a>
+</div>
+
+</div>
+
+<script>
+function abrirAba(id){
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function finalizarServico(){
+  let cliente = document.getElementById("cliente").value;
+  let placa = document.getElementById("placa").value;
+  let data = document.getElementById("data").value;
+  let hora = document.getElementById("hora").value;
+
+  if(!cliente || !placa || !data || !hora){
+    document.getElementById("erro").innerText =
+      "Preencha todos os campos obrigatórios.";
+    return;
+  }
+
+  alert("Serviço enviado com sucesso!");
+}
+</script>
+
+</body>
+</html>

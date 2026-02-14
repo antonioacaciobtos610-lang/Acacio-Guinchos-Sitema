@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Login - Acácio Guinchos</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  width: 300px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+img {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+button {
+  background: #b30000;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <img src="logo.png">
+
+  <input id="user" placeholder="Usuário">
+  <input id="pass" type="password" placeholder="Senha">
+
+  <select id="tipo">
+    <option value="motorista">Motorista</option>
+    <option value="admin">Administrador</option>
+  </select>
+
+  <button onclick="login()">Entrar</button>
+</div>
+
+<script>
+function login() {
+  let tipo = document.getElementById("tipo").value;
+
+  if (tipo === "admin") {
+    window.location.href = "admin.html";
+  } else {
+    window.location.href = "motorista.html";
+  }
+}
+</script>
+
+</body>
+</html>

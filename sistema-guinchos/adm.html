@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Acácio Guincho</title>
+
+<style>
+:root{
+  --vermelho:#b30000;
+  --azul:#0a2a66;
+  --cinza:#f2f2f2;
+}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--cinza);
+}
+
+/* TOPO */
+header{
+  background:white;
+  display:flex;
+  align-items:center;
+  padding:10px 20px;
+  border-bottom:4px solid var(--vermelho);
+}
+
+header img{
+  height:55px;
+  margin-right:15px;
+}
+
+/* MENU */
+nav{
+  display:flex;
+  background:var(--vermelho);
+}
+
+nav button{
+  flex:1;
+  padding:15px;
+  border:none;
+  background:none;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+nav button:hover{
+  background:#900;
+}
+
+/* SEÇÕES */
+section{
+  display:none;
+  background:white;
+  margin:20px;
+  padding:20px;
+  border-radius:8px;
+}
+
+section.active{
+  display:block;
+}
+
+input, select, button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  box-sizing:border-box;
+}
+
+button{
+  background:var(--vermelho);
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#900;
+}
+
+.lista{
+  margin-top:15px;
+  background:#eee;
+  padding:10px;
+  border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="Acácio Guincho">
+  <h2>Painel do Administrador</h2>
+</header>
+
+<nav>
+  <button onclick="abrir('servico')">Lançar Serviço</button>
+  <button onclick="abrir('calculadora')">Calculadora</button>
+  <button onclick="abrir('financeiro')">Financeiro</button>
+  <button onclick="abrir('historico')">Histórico</button>
+</nav>
+
+<!-- LANÇAR SERVIÇO -->
+<section id="servico" class="active">
+  <h3>Lançar Serviço</h3>
+
+  <input id="cliente" placeholder="Nome do cliente">
+  <input id="telefone" placeholder="Telefone do cliente">
+  <input id="modelo" placeholder="Modelo do veículo">
+  <input id="placa" placeholder="Placa">
+  <input id="motorista" placeholder="Motorista">
+
+  <h4>Rota</h4>
+  <input id="rota" placeholder="Cole aqui o link do Google Maps">
+
+  <h4>Pagamento do Motorista</h4>
+  <input id="valor" type="number" placeholder="Valor a receber (R$)">
+
+  <select id="forma">
+    <option value="">Forma de pagamento</option>
+    <option>Pix</option>
+    <option>Crédito</option>
+    <option>Débito</option>
+    <option>Dinheiro</option>
+  </select>
+
+  <button onclick="lancarServico()">Salvar Serviço</button>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora">
+  <h3>Calculadora de Custos</h3>
+
+  <input id="combustivel" type="number" placeholder="Combustível (R$)">
+  <input id="pedagio" type="number" placeholder="Pedágio (R$)">
+  <input id="outros" type="number" placeholder="Outros custos (R$)">
+
+  <button onclick="calcular()">Calcular</button>
+  <h4 id="resultado"></h4>
+</section>
+
+<!-- FINANCEIRO -->
+<section id="financeiro">
+  <h3>Financeiro - Quem Deve</h3>
+
+  <input id="clienteFin" placeholder="Cliente">
+  <input id="valorFin" type="number" placeholder="Valor (R$)">
+
+  <select id="statusFin">
+    <option>Em aberto</option>
+    <option>Pago</option>
+  </select>
+
+  <button onclick="salvarFinanceiro()">Salvar</button>
+
+  <div id="listaFinanceiro" class="lista"></div>
+</section>
+
+<!-- HISTÓRICO -->
+<section id="historico">
+  <h3>Histórico de Serviços</h3>
+  <div id="listaServicos" class="lista"></div>
+</section>
+
+<script>
+let servicos = JSON.parse(localStorage.getItem("servicos")) || [];
+let financeiro = JSON.parse(localStorage.getItem("financeiro")) || [];
+
+function abrir(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  atualizar();
+}
+
+function lancarServico(){
+  servicos.push({
+    cliente: cliente.value,
+    telefone: telefone.value,
+    modelo: modelo.value,
+    placa: placa.value,
+    motorista: motorista.value,
+    rota: rota.value,
+    valor: valor.value,
+    forma: forma.value
+  });
+
+  localStorage.setItem("servicos", JSON.stringify(servicos));
+  alert("Serviço salvo com sucesso!");
+}
+
+function calcular(){
+  let total =
+    (+combustivel.value||0) +
+    (+pedagio.value||0) +
+    (+outros.value||0);
+
+  resultado.innerText = "Total estimado: R$ " + total.toFixed(2);
+}
+
+function salvarFinanceiro(){
+  financeiro.push({
+    cliente: clienteFin.value,
+    valor: valorFin.value,
+    status: statusFin.value
+  });
+
+  localStorage.setItem("financeiro", JSON.stringify(financeiro));
+  atualizar();
+}
+
+function atualizar(){
+  listaServicos.innerHTML = "";
+  servicos.forEach(s=>{
+    listaServicos.innerHTML += `
+      <p>
+        <strong>${s.cliente}</strong> (${s.telefone})<br>
+        ${s.modelo} | ${s.placa}<br>
+        Motorista: ${s.motorista}<br>
+        Recebe: R$ ${s.valor} (${s.forma})<br>
+        <a href="${s.rota}" target="_blank">📍 Abrir rota no Maps</a>
+      </p>
+      <hr>
+    `;
+  });
+
+  listaFinanceiro.innerHTML = "";
+  financeiro.forEach(f=>{
+    listaFinanceiro.innerHTML += `
+      <p>${f.cliente} - R$ ${f.valor} (${f.status})</p>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
